@@ -27,11 +27,24 @@ SECRET_KEY = 'django-insecure-*(ceu!4@rt3m7l36!)v$znhuh-1@l&83990o*u&cb+-grc*u2j
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
+CSRF_TRUSTED_ORIGINS = [
+  "https://*.app.github.dev", # Solo si utiliza Codespaces
+  "https://localhost:8000",
+  "http://127.0.0.1:8000"
+]
+
+#ALLOWED_HOSTS está vacío, Django agrega automáticamente 
+#localhost, 127.0.0.1 y [::1] como hosts permitidos. 
 ALLOWED_HOSTS = []
+
+# Fallo: acceso sin autenticación
+LOGIN_URL = '/login/'
+
+# Éxito: luego de autenticación exitosa
+LOGIN_REDIRECT_URL = '/'
 
 
 # Application definition
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',

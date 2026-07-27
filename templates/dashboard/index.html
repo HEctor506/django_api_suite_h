@@ -1,6 +1,8 @@
 {% extends "dashboard/base.html" %}
 
 {% block content %}
-{% include "dashboard/partials/header.html" %}
-{% include "dashboard/content/data.html" %}
+<div class="flex flex-col flex-1 h-full overflow-y-auto overflow-x-hidden">
+    {% include "dashboard/partials/header.html" %}
+    {% include "dashboard/content/data.html" %}
+</div>
 {% endblock %}

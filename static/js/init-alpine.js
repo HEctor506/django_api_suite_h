@@ -5,11 +5,8 @@ function data() {
       return JSON.parse(window.localStorage.getItem('dark'))
     }
 
-    // else return their preferences
-    return (
-      !!window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-    )
+    // default theme for this dashboard is dark
+    return true
   }
 
   function setThemeToLocalStorage(value) {
